@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-black: #080808;
+  --color-white: #ffffff;
+  --color-off-white: #f7f7f5;
+  --color-light-grey: #eaeaea;
+  --color-charcoal: #222222;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-off-white);
+    color: var(--color-black);
+    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-off-white);
+    color: var(--color-black);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom editorial utilities */
+.editorial-label {
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.editorial-rule {
+  height: 1px;
+  background-color: var(--color-light-grey);
+}
+
+.editorial-rule-dark {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Subtle image frame polish */
+.photo-frame {
+  overflow: hidden;
+  background-color: #161616;
+}
+
+.photo-frame img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.045);
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+.bg-obsidian :focus-visible {
+  outline-color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .photo-frame img {
+    transition: none;
+  }
+}
